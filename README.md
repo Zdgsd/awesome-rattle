@@ -37,7 +37,8 @@ the x86 bytes. Launched Dec 17, 2026; the wave is still running.
 - [rattle-pm](https://github.com/Zdgsd/rattle-pm) — lockfile-first package manager. A package
   *is* a git repo with tags: no registry server, nothing to host. The lock pins rev + content
   hash; the manifest carries `proved = true|false`, the one field no other language's package
-  manager has.
+  manager has. And `rattle-pm check` runs the prebuilt antt over every AnTT twin, records the
+  receipts, and gates CI: exit 1 on any rejection.
 - [rattle-bell](https://github.com/anthropics/rattle/pull/160) — the notification primitive
   discussed in #160; git-first + the `proved` field as the next step.
 
@@ -51,10 +52,10 @@ the x86 bytes. Launched Dec 17, 2026; the wave is still running.
 
 - [rattle-agent](https://github.com/Zdgsd/rattle-agent) — opencode (234k stars, the open-source
   coding agent) ported to Rattle, module by module, and verified. The README's claim is *fully
-  verified*: every module carries a verdict. The first module's twin
-  (`specs/message.antt`) is already checked by the prebuilt antt: `1 declaration admitted,
-  0 rejected, 259/259 imported modules whole` in 0.18 s. Rung 1, done by an agent, before any
-  `.rt` code lands.
+  verified*: every module carries a verdict. Two modules are already rung 1 — their twins
+  (`specs/message.antt`, `specs/tool-loop.antt`) admitted by the prebuilt antt:
+  `1 admitted, 0 rejected` and `3 admitted, 0 rejected`, 259/259 modules whole each, in 0.18 s.
+  `rattle-pm check` is the verifier; the receipts are recorded in the manifest.
 - [harness.sh](https://github.com/Zdgsd/rattle-doctor/tree/main/harness) — the agent proof-loop
   harness: check → ledger → next action, compaction-proof. Answers #31.
 
